@@ -141,24 +141,21 @@ export const DashboardSummaryPage: React.FC = () => {
 
   return (
     <div className="space-y-2.5">
-      {/* 1. Executive Header Bar (ลดขนาดความสูงลงให้พอดี สวยงาม ไม่ใหญ่เกินไป) */}
-      <div className="bg-surface rounded-xl border border-border py-4 sm:py-4.5 px-5 sm:px-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3.5">
-        <div className="space-y-1">
+      {/* 1. Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 pb-1">
+        <div className="space-y-1.5 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
+          <h1 className="text-2xl font-bold tracking-tight text-text">
+            {user?.role === 'ADMIN' ? 'แดชบอร์ดบริหารจัดการระบบ' : 'แดชบอร์ดสรุปงานทีม'}
+          </h1>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-text-muted bg-background px-2.5 py-0.5 rounded-md border border-border">
               <Calendar className="w-3.5 h-3.5 text-secondary" />
               <span>{todayThai}</span>
             </span>
-            <span className="text-[11px] font-semibold text-primary bg-[#FAF2F4] border border-secondary/20 px-2 py-0.5 rounded-md">
-              {user?.role === 'ADMIN' ? 'ภาพรวมระบบทั้งหมด' : 'ข้อมูลงานในเขตรับผิดชอบ'}
-            </span>
           </div>
-
-          <h1 className="text-lg sm:text-xl font-bold tracking-tight text-text">
-            {user?.role === 'ADMIN' ? 'แดชบอร์ดบริหารจัดการระบบ' : 'แดชบอร์ดสรุปงานทีม'}
-          </h1>
-          <p className="text-xs text-text-muted">
-            ยินดีต้อนรับคุณ <span className="font-semibold text-text">{user?.name}</span> — ติดตามความคืบหน้างานซ่อมและประสิทธิภาพการบริการแบบเรียลไทม์
+          
+          <p className="text-sm text-text-muted">
+            ยินดีต้อนรับคุณ <span className="font-semibold text-text">{user?.name}</span> - ติดตามความคืบหน้างานซ่อมและประสิทธิภาพการบริการแบบเรียลไทม์
           </p>
         </div>
 
