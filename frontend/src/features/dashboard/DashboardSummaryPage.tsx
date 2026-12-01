@@ -332,10 +332,14 @@ export const DashboardSummaryPage: React.FC = () => {
                           <span>{req.location?.name || 'ไม่ระบุสถานที่'}</span>
                           <span className="mx-1.5 text-text-muted/60">·</span>
                           <span>{req.category?.name || 'ทั่วไป'}</span>
-                          <span className="mx-1.5 text-text-muted/60">·</span>
-                          <span>ผู้แจ้ง {req.requester?.name || 'ไม่ระบุ'}</span>
+                        </p>
+                        <p className="text-xs text-text-muted mt-1 truncate">
+                          <span>ผู้แจ้ง </span>
+                          <span>{req.requester?.name || 'ไม่ระบุ'}</span>
                         </p>
                       </div>
+
+                      
 
                       {/* คอลัมน์ที่ 3 & 4: ระดับความเร่งด่วน + ปุ่มดูรายละเอียด */}
                       <div className="flex items-center justify-between sm:justify-end gap-4 flex-shrink-0 pt-1 sm:pt-0">
