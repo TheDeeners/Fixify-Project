@@ -10,7 +10,6 @@ import {
   MapPin,
   UserCheck,
   UserPlus,
-  Search,
   X,
   CornerDownRight,
 } from 'lucide-react';
@@ -50,8 +49,7 @@ export const AdminLocationsPage: React.FC = () => {
   const [managers, setManagers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Filter states
-  const [searchQuery, setSearchQuery] = useState('');
+  // Filter state
   const [typeFilter, setTypeFilter] = useState<LocationType | 'ALL'>('ALL');
 
   // Form states
@@ -85,17 +83,8 @@ export const AdminLocationsPage: React.FC = () => {
   }, []);
 
   const filteredLocations = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return locations.filter((loc) => {
-      const matchesType = typeFilter === 'ALL' || loc.type === typeFilter;
-      const matchesQuery =
-        !q ||
-        loc.name.toLowerCase().includes(q) ||
-        loc.parent?.name.toLowerCase().includes(q) ||
-        loc.locationManager?.manager?.name.toLowerCase().includes(q);
-      return matchesType && matchesQuery;
-    });
-  }, [locations, searchQuery, typeFilter]);
+    return locations.filter((loc) => typeFilter === 'ALL' || loc.type === typeFilter);
+  }, [locations, typeFilter]);
 
   const stats = useMemo(() => {
     const total = locations.length;
@@ -169,49 +158,6 @@ export const AdminLocationsPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Search & Filter Bar */}
-      <div className="bg-surface rounded-lg border border-border p-2 shadow-2xs flex flex-col md:flex-row md:items-center gap-2">
-        <div className="relative flex-1">
-          <Search className="w-3.5 h-3.5 text-text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="ค้นหาชื่ออาคาร, สถานที่หลัก หรือชื่อหัวหน้าผู้ดูแล..."
-            className="w-full pl-8 pr-7 py-1.5 text-xs bg-background/50 border border-border rounded-md text-text placeholder:text-text-light focus:outline-none focus:ring-1.5 focus:ring-secondary/20 focus:border-secondary"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-text-muted hover:text-text"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-        <div className="flex items-center gap-1 flex-wrap">
-          {(['ALL', 'BUILDING', 'FLOOR', 'ROOM', 'AREA'] as const).map((t) => {
-            const active = typeFilter === t;
-            const label = t === 'ALL' ? 'ทั้งหมด' : TYPE_META[t].label;
-            return (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTypeFilter(t)}
-                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
-                  active
-                    ? 'bg-primary text-white border-primary shadow-2xs'
-                    : 'bg-background/60 text-text-muted border-border hover:text-text hover:bg-background'
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       {/* Content */}
       {loading ? (
         <div className="text-center py-10 bg-surface rounded-xl border border-border">
@@ -223,17 +169,14 @@ export const AdminLocationsPage: React.FC = () => {
           <Building2 className="w-8 h-8 text-text-light mx-auto mb-2" />
           <p className="text-sm font-semibold text-text">ไม่พบข้อมูลสถานที่</p>
           <p className="text-xs text-text-muted mt-0.5">
-            {searchQuery || typeFilter !== 'ALL'
-              ? 'ลองเปลี่ยนคำค้นหาหรือตัวกรองประเภทสถานที่'
+            {typeFilter !== 'ALL'
+              ? 'ลองเปลี่ยนตัวกรองประเภทสถานที่'
               : 'เริ่มต้นด้วยการเพิ่มอาคารหรือสถานที่ใหม่เข้าสู่ระบบ'}
           </p>
-          {(searchQuery || typeFilter !== 'ALL') && (
+          {typeFilter !== 'ALL' && (
             <button
               type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setTypeFilter('ALL');
-              }}
+              onClick={() => setTypeFilter('ALL')}
               className="mt-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-medium border border-border bg-background hover:bg-surface text-text transition-colors"
             >
               ล้างตัวกรอง

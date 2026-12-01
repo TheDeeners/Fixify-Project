@@ -4,6 +4,7 @@
 
 @layer base {
   body {
+    @apply font-sans;
     background-color: #F8F3F0;
     color: #29232A;
     margin: 0;

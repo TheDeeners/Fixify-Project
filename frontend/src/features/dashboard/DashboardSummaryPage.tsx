@@ -153,7 +153,6 @@ export const DashboardSummaryPage: React.FC = () => {
               <span>{todayThai}</span>
             </span>
           </div>
-          
           <p className="text-sm text-text-muted">
             ยินดีต้อนรับคุณ <span className="font-semibold text-text">{user?.name}</span> - ติดตามความคืบหน้างานซ่อมและประสิทธิภาพการบริการแบบเรียลไทม์
           </p>

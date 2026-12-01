@@ -35,6 +35,7 @@ export default {
       },
       fontFamily: {
         sans: [
+          'Noto Sans Thai',
           'Inter',
           '-apple-system',
           'BlinkMacSystemFont',
