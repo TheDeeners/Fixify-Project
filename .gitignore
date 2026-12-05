@@ -89,5 +89,5 @@ backend/uploads/*
 .DS_Store
 Thumbs.db
 
-# Flows
+# flows
 docs/flows/*
